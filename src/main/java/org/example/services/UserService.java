@@ -19,4 +19,3 @@ public class UserService {
 }
 
 
-// user can ask a question, answer a question, upvote, downvote

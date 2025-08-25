@@ -36,4 +36,15 @@ public class QuestionService {
         }
         return result;
     }
+
+    public List<Question> getQuestionsByTag(String tagId) {
+        List<Question> result = new ArrayList<>();
+        for (Question q : questions.values()) {
+            if (q.getTags().contains(tagId)) {
+                result.add(q);
+            }
+        }
+        return result;
+    }
+
 }

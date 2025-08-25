@@ -7,18 +7,28 @@ import org.example.services.AnswerService;
 import org.example.services.QuestionService;
 import org.example.services.UserService;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
         UserService userService = new UserService();
         QuestionService questionService = new QuestionService();
         AnswerService answerService = new AnswerService();
 
-        // Register users
+
         User u1 = userService.registerUser("u1", "Alice");
         User u2 = userService.registerUser("u2", "Bob");
 
-        // Alice asks a question
+
         Question q1 = questionService.askQuestion("q1", "What is Java?", u1.getId());
+        q1.setTags(Arrays.asList("t1", "t2"));
+
+
+        List<Question> javaQuestions = questionService.getQuestionsByTag("t1");
+        for (Question q : javaQuestions) {
+            System.out.println("Question with tag t1: " + q.getContent());
+        }
 
         // Bob answers it
         Answer a1 = answerService.addAnswer("a1", "Java is a language.", u2.getId(), q1.getId());
@@ -70,3 +80,4 @@ public class Main {
 
 
 // I noticed one thing, its better to have userID for a question than an entire user and only one Entity should be imported per service.
+
